@@ -24,7 +24,7 @@ a{color:var(--ac)}
 <body>
 
 <style>
-header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:100;isolation:isolate}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:14px}
 nav .me{text-decoration:none;color:var(--ink);font-weight:600;font-size:17px}
 nav .links{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;font-size:15px}
@@ -33,9 +33,9 @@ nav .links a:hover,nav .links a[aria-current]{color:var(--ac)}
 nav .links a[aria-current]{font-weight:600}
 nav .links a.cta{color:#fff;background:var(--ac);padding:10px 16px;border-radius:6px;font-weight:500}
 :root[data-theme=dark] nav .links a.cta{color:#0d1418}
-@media (max-width:900px){header{position:static}}
+@media (max-width:900px){header.site{position:static}}
 </style>
-<header>
+<header class="site">
 <nav class="wrap" aria-label="Main">
 <a href="index.html" class="me">Dr Gopal Chandra Pal</a>
 <div class="links">
@@ -54,6 +54,7 @@ nav .links a.cta{color:#fff;background:var(--ac);padding:10px 16px;border-radius
 .intro{padding-block:56px 8px;display:flex;flex-direction:column;gap:16px}
 .intro h1{margin:0;font-size:clamp(38px,5.5vw,52px);line-height:1.05;letter-spacing:-.025em}
 .intro p{margin:0;font-size:18px;color:var(--mute);max-width:760px}
+@media (min-width:600px){.grp .lead,.vids p,.pics figcaption span{text-align:justify;hyphens:manual}}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--acs);color:var(--aci);text-decoration:none;font-size:14px;font-weight:500}
 .jump a:hover{background:var(--ac);color:var(--bg)}
@@ -73,7 +74,7 @@ nav .links a.cta{color:#fff;background:var(--ac);padding:10px 16px;border-radius
 
 <style>
 .grp{padding-top:64px;display:flex;flex-direction:column;gap:22px}
-.grp>header{position:static;border:0;background:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.grp>.gh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .grp h2{margin:0;font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.015em;font-weight:600;max-width:780px}
 .grp .meta{margin:6px 0 0;font-size:15px;color:var(--soft)}
 .grp .meta em{color:var(--mute)}
@@ -119,7 +120,7 @@ dialog p{margin:10px 0 0;color:#e8edf1;font-size:15px}
 dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;cursor:pointer}
 </style>
 <section id="gallery" class="wrap">
-<div class="grp" style="padding-top:0"><header><div><h2>Image gallery</h2><p class="meta">Stills from the experiments and simulations above. Select an image to enlarge it.</p></div></header></div>
+<div class="grp" style="padding-top:0"><div class="gh"><div><h2>Image gallery</h2><p class="meta">Stills from the experiments and simulations above. Select an image to enlarge it.</p></div></div></div>
 <div class="pics" id="pics"></div>
 </section>
 <dialog id="dlg" aria-label="Enlarged image"><button class="x" type="button" aria-label="Close">×</button><img id="dimg" alt=""><p id="dcap"></p></dialog>
@@ -165,7 +166,7 @@ const groups=[
 const card=v=>v.f
  ?`<figure><div class="vid"><video controls playsinline preload="none" poster="videos/${v.f}.jpg" aria-label="${esc(v.title)}"><source src="videos/${v.f}.mp4" type="video/mp4"></video></div><figcaption><b>${esc(v.title)}</b><p>${esc(v.sum)}</p>${v.key?`<span class="src">${key}</span>`:''}<span class="src">${esc(v.src)}</span></figcaption></figure>`
  :`<figure><div class="vid" data-yt="${v.yt}" data-t="${esc(v.title)}"><button type="button" aria-label="Play video: ${esc(v.title)}">${art[v.art]}<span class="play"></span></button></div><figcaption><b>${esc(v.title)}</b><p>${esc(v.sum)}</p><span class="src">${esc(v.src)} · CC BY-NC 4.0</span><span class="lk"><a href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">Watch on YouTube ↗</a><a href="${v.page}" target="_blank" rel="noopener">APS gallery ↗</a><a href="https://doi.org/${v.doi}" target="_blank" rel="noopener">Video DOI ↗</a></span></figcaption></figure>`;
-document.getElementById('groups').innerHTML=groups.map(g=>`<section class="grp" id="${g.id}"><header><div><h2>${esc(g.title)}</h2><p class="meta">${g.meta.replace('Pal, G.C.','<strong>Pal, G.C.</strong>').replace('Pal, G.,','<strong>Pal, G.</strong>,')}</p></div><a class="read" href="${g.read}"${g.read.startsWith('http')?' target="_blank" rel="noopener"':''}>${g.readL}</a></header>${g.lead?`<p class="lead">${esc(g.lead)}</p>`:''}<div class="vids${g.vids.length===1?' one':''}">${g.vids.map(card).join('')}</div></section>`).join('');
+document.getElementById('groups').innerHTML=groups.map(g=>`<section class="grp" id="${g.id}"><div class="gh"><div><h2>${esc(g.title)}</h2><p class="meta">${g.meta.replace('Pal, G.C.','<strong>Pal, G.C.</strong>').replace('Pal, G.,','<strong>Pal, G.</strong>,')}</p></div><a class="read" href="${g.read}"${g.read.startsWith('http')?' target="_blank" rel="noopener"':''}>${g.readL}</a></div>${g.lead?`<p class="lead">${esc(g.lead)}</p>`:''}<div class="vids${g.vids.length===1?' one':''}">${g.vids.map(card).join('')}</div></section>`).join('');
 document.getElementById('groups').addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const d=b.parentElement;d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.dataset.yt}?autoplay=1&rel=0" title="${d.dataset.t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`});
 
 const pics=[

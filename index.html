@@ -30,7 +30,7 @@ svg text{font-family:'IBM Plex Mono',monospace}
 <body>
 
 <style>
-header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header.site{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:100;isolation:isolate;box-shadow:0 1px 0 var(--line)}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:14px}
 nav .me{text-decoration:none;color:var(--ink);font-weight:600;font-size:17px}
 nav .links{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;font-size:15px}
@@ -38,9 +38,9 @@ nav .links a{color:var(--mute);text-decoration:none;padding:10px 0}
 nav .links a:hover{color:var(--ac)}
 nav .links a.cta{color:#fff;background:var(--ac);padding:10px 16px;border-radius:6px;font-weight:500}
 :root[data-theme=dark] nav .links a.cta{color:#0d1418}
-@media (max-width:900px){header{position:static}}
+@media (max-width:900px){header.site{position:static}}
 </style>
-<header>
+<header class="site">
 <nav class="wrap" aria-label="Main">
 <a href="#top" class="me">Dr Gopal Chandra Pal</a>
 <div class="links">
@@ -61,6 +61,7 @@ nav .links a.cta{color:#fff;background:var(--ac);padding:10px 16px;border-radius
 #top h1{margin:0;font-size:clamp(32px,4.4vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.025em}
 #top .role{margin:0;font-size:20px;color:var(--mute);line-height:1.45}
 #top .bio{margin:0;font-size:17px;color:var(--mute);max-width:660px}
+@media (min-width:600px){main p,section p:not(.eyebrow):not(.role):not(.cred),.tl .note,.offer span,.areas li,.cols li span{text-align:justify;hyphens:manual}}
 .offer{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;max-width:700px}
 .offer li{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:3px solid var(--heat)}
 .offer b{font-size:15px;font-weight:600}.offer span{font-size:14px;color:var(--soft);line-height:1.45}
@@ -94,7 +95,7 @@ nav .links a.cta{color:#fff;background:var(--ac);padding:10px 16px;border-radius
 </div>
 </div>
 <figure class="portrait" style="margin:0 auto">
-<img src="images/portrait.jpg" alt="Portrait of Dr Gopal Chandra Pal" width="400" height="400" style="object-position:50% 30%">
+<img src="images/portrait.jpg" alt="Portrait of Dr Gopal Chandra Pal" width="800" height="800">
 </figure>
 </section>
 
